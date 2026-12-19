@@ -359,6 +359,31 @@ it('should execute onPressOut', async () => {
   expect(onPressOutMock).toHaveBeenCalledTimes(1);
 });
 
+describe('tooltip accessibility props', () => {
+  it('puts the description and popup props on the pressable', async () => {
+    await render(
+      <Button
+        onPress={() => {}}
+        accessibilityHint="Copies the link"
+        aria-describedby="share-tooltip"
+        aria-haspopup="dialog"
+        aria-expanded={false}
+        aria-controls="share-tooltip"
+      >
+        Share
+      </Button>
+    );
+
+    const button = screen.getByRole('button', { name: 'Share' });
+
+    expect(button).toHaveProp('accessibilityHint', 'Copies the link');
+    expect(button).toHaveProp('aria-describedby', 'share-tooltip');
+    expect(button).toHaveProp('aria-haspopup', 'dialog');
+    expect(button).toBeCollapsed();
+    expect(button).toHaveProp('aria-controls', 'share-tooltip');
+  });
+});
+
 describe('icon position', () => {
   it('places the icon before the label by default', async () => {
     await render(

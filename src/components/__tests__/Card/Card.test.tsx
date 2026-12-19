@@ -454,6 +454,31 @@ describe('Card', () => {
     expect(onHoverOut).toHaveBeenCalledWith(events.hoverOut);
   });
 
+  it("puts a rich tooltip's popup props on an actionable Card's target", async () => {
+    await render(
+      <Card
+        onPress={() => {}}
+        accessibilityLabel="Open product"
+        aria-describedby="product-tooltip"
+        aria-haspopup="dialog"
+        aria-expanded={false}
+        aria-controls="product-tooltip"
+      />
+    );
+
+    const target = screen.getByRole('button', { name: 'Open product' });
+
+    expect(target).toHaveProp('aria-describedby', 'product-tooltip');
+    expect(target).toHaveProp('aria-haspopup', 'dialog');
+    expect(target).toBeCollapsed();
+    expect(target).toHaveProp('aria-controls', 'product-tooltip');
+
+    const shell = target.parent?.parent;
+
+    expect(shell).not.toHaveProp('aria-haspopup');
+    expect(shell).not.toHaveProp('aria-controls');
+  });
+
   it('routes whole-Card accessibility semantics and callbacks to its target', async () => {
     const onAccessibilityAction = jest.fn();
     const onAccessibilityEscape = jest.fn();

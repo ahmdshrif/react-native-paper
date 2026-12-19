@@ -89,6 +89,26 @@ export type Props = Omit<ViewProps, 'style'> & {
    */
   'aria-label'?: string;
   /**
+   * Accessibility hint for the chip, e.g. a tooltip's title. Read after the label on iOS and Android.
+   */
+  accessibilityHint?: string;
+  /**
+   * Indicates whether the element the chip controls is expanded.
+   */
+  'aria-expanded'?: boolean;
+  /**
+   * Id of the element that describes the chip, e.g. a tooltip. Used on the web.
+   */
+  'aria-describedby'?: string;
+  /**
+   * Type of popup the chip opens, e.g. a rich tooltip with actions. Used on the web.
+   */
+  'aria-haspopup'?: React.AriaAttributes['aria-haspopup'];
+  /**
+   * Id of the element the chip controls, e.g. a rich tooltip. Used on the web.
+   */
+  'aria-controls'?: string;
+  /**
    * Accessibility label for the close icon. This is read by the screen reader when the user taps the close icon.
    */
   closeIconAccessibilityLabel?: string;
@@ -201,6 +221,11 @@ const Chip = ({
   disabled = false,
   background,
   'aria-label': ariaLabel,
+  accessibilityHint,
+  'aria-expanded': ariaExpanded,
+  'aria-describedby': ariaDescribedBy,
+  'aria-haspopup': ariaHasPopup,
+  'aria-controls': ariaControls,
   role = 'button',
   closeIconAccessibilityLabel = 'Close',
   closeIconTestID,
@@ -376,6 +401,11 @@ const Chip = ({
         delayLongPress={delayLongPress}
         disabled={disabled}
         aria-label={ariaLabel}
+        accessibilityHint={accessibilityHint}
+        aria-expanded={ariaExpanded}
+        aria-describedby={ariaDescribedBy}
+        aria-haspopup={ariaHasPopup}
+        aria-controls={ariaControls}
         role={role}
         aria-selected={selected}
         aria-disabled={disabled}

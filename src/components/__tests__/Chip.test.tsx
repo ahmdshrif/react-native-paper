@@ -986,3 +986,28 @@ describe('on Android', () => {
     );
   });
 });
+
+describe('tooltip accessibility props', () => {
+  it('puts the description and popup props on the pressable', async () => {
+    await render(
+      <Chip
+        onPress={() => {}}
+        accessibilityHint="Copied"
+        aria-describedby="contact-tooltip"
+        aria-haspopup="dialog"
+        aria-expanded={false}
+        aria-controls="contact-tooltip"
+      >
+        John Doe
+      </Chip>
+    );
+
+    const chip = screen.getByRole('button', { name: 'John Doe' });
+
+    expect(chip).toHaveProp('accessibilityHint', 'Copied');
+    expect(chip).toHaveProp('aria-describedby', 'contact-tooltip');
+    expect(chip).toHaveProp('aria-haspopup', 'dialog');
+    expect(chip).toBeCollapsed();
+    expect(chip).toHaveProp('aria-controls', 'contact-tooltip');
+  });
+});
